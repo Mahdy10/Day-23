@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import Button from './components/Button';
 
 export default function SingleProduct() {
   const { id } = useParams();
@@ -12,6 +13,8 @@ export default function SingleProduct() {
   }, [id]);
 
   if (!product) return <div className="store-container">Loading...</div>;
+
+  const handleAddToCart = () => {};
 
   return (
     <div className="store-container">
@@ -30,7 +33,10 @@ export default function SingleProduct() {
           <div className="detail-divider"></div>
           <h3>About this item</h3>
           <p className="detail-desc">{product.description}</p>
-          <button className="buy-btn">Add to Cart</button>
+          
+          <Button variant="cart" className="buy-btn" onClick={handleAddToCart}>
+            Add to Cart
+          </Button>
         </div>
       </div>
     </div>
